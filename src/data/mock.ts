@@ -77,8 +77,34 @@ export const user: UserProfile = {
   dormitory: 'Prof. Dr. Ali İhsan Aldoğan Kız Yurdu',
 };
 
-/** Personal shower target in minutes. */
-export const showerTargetMinutes = 16.5;
+/**
+ * Adaptive shower target (from the jury presentation):
+ * 1. The first shower records your baseline.
+ * 2. Next target = baseline - 30 sec.
+ * 3. Shower inside the target: the target drops another 30 sec.
+ * 4. Shower over the target: the same target is repeated.
+ */
+export const showerTargetMinutes = 16.5; // demo user's current target (16:30)
+export const targetStepSeconds = 30;
+export const minimumTargetMinutes = 5;
+
+/** The first (baseline) shower has no personal target yet: blue for 15 min, amber until 20, then coral. */
+export const firstShowerReferenceMinutes = 20;
+
+/** Amber starts this long before the target (or for the borrowed time, when time was borrowed). */
+export const amberWindowMinutes = 5;
+
+/** Faucet light timings from the presentation (seconds): amber starts, coral starts. */
+export const faucetLight = {
+  bathroom: { amberAt: 40, coralAt: 60 },
+  kitchen: { amberAt: 120, coralAt: 180 },
+};
+
+/** Faucet water use in liters (faucets connect automatically on your floor). */
+export const faucetUsage = {
+  bathroom: { label: 'Bathroom sinks', icon: 'faucet', today: 4, week: [5, 4, 6, 3, 5, 4, 4] },
+  kitchen: { label: 'Shared kitchen', icon: 'silverware-fork-knife', today: 12, week: [14, 9, 16, 11, 13, 8, 12] },
+};
 
 /** Liters of water a shower uses per minute (used for the estimates). */
 export const litersPerMinute = 9;

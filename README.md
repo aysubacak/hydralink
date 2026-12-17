@@ -41,7 +41,7 @@ extra time** from a shared pool instead of silently going over, and help their f
 | :---: | :---: | :---: | :---: |
 | ![](docs/screens/welcome.png)<br>**Welcome** | ![](docs/screens/setup-profile.png)<br>**Create profile** | ![](docs/screens/setup-pair.png)<br>**Pair your shower** | ![](docs/screens/setup-assign.png)<br>**Assign shower** |
 | ![](docs/screens/home.png)<br>**Home** | ![](docs/screens/shower-selection.png)<br>**Shower selection** | ![](docs/screens/cabin-selection.png)<br>**Cabin selection** | ![](docs/screens/borrow-time.png)<br>**Borrow time** |
-| ![](docs/screens/connected.png)<br>**Connected** | ![](docs/screens/borrow-message.png)<br>**Borrowed time** | ![](docs/screens/stats.png)<br>**Water statistics** | |
+| ![](docs/screens/connected.png)<br>**Connected** | ![](docs/screens/borrow-message.png)<br>**Borrowed time** | ![](docs/screens/stats.png)<br>**Water statistics** | ![](docs/screens/over-target.png)<br>**Over target (pulsing)** |
 | ![](docs/screens/active-shower.png)<br>**Active shower** | ![](docs/screens/shower-summary.png)<br>**Shower summary** | ![](docs/screens/community.png)<br>**Floor & individual league** | ![](docs/screens/notifications.png)<br>**Notifications** |
 | ![](docs/screens/profile.png)<br>**Profile** | ![](docs/screens/badges.png)<br>**Badges** | ![](docs/screens/badge-detail.png)<br>**Badge detail** | ![](docs/screens/settings.png)<br>**Settings** |
 | ![](docs/screens/connection-history.png)<br>**Connection history** | | | |
@@ -51,7 +51,10 @@ extra time** from a shared pool instead of silently going over, and help their f
 - **Setup flow** – create a profile, pair your HydraHalo shower attachment over Bluetooth (simulated) and assign it to your private shower or a common cabin. Bathroom sink and kitchen faucets on your floor connect automatically.
 - **Home** – weekly status as blue/red drops, next shower target, liters saved and quick actions.
 - **Shower activation** – choose a private or common shower area and a free cabin; busy cabins say so.
-- **Live shower** – the 8-segment ring from the HydraHalo device with ice blue → amber → coral feedback, a demo speed toggle and a finish button.
+- **Adaptive target** – the first shower records a baseline; the next target is 30 sec shorter, drops another 30 sec after each successful shower and stays the same after an overuse.
+- **Live shower** – the 8-segment ring from the HydraHalo device. Each segment is target / 8. Ice blue until 5 min before the target, amber until the target, then a pulsing deep coral warning. Borrowed minutes are shown in amber after the target.
+- **Time Donor** – finishing early gives the left-over whole minutes to the Community Pool.
+- **Faucet use in liters** – bathroom sinks and the shared kitchen faucet are tracked in liters (sinks: amber after 40 sec, coral after 1 min; kitchen: amber after 2 min, coral after 3 min).
 - **Borrow Time** – borrow 10 extra minutes once per shower from the community pool or your room pool (pools always show at least 10 min).
 - **Water statistics** – tap the target, saved water, average duration or consumption cards for a 7-shower chart.
 - **Community** – Floor League and Individual League charts plus the monthly top savers.

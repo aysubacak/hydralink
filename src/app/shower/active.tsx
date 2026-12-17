@@ -8,15 +8,16 @@ import { Card } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { SegmentRing } from '@/components/segment-ring';
-import { Colors, Fonts, Radius, Spacing, usageColor } from '@/constants/theme';
+import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
 import { litersPerMinute, type ShowerArea } from '@/data/mock';
+import { showerLight, type LightStage } from '@/lib/light';
 import { useAppState } from '@/state/app-state';
 
-const stageText = {
-  [Colors.iceBlue]: 'Efficient use',
-  [Colors.amber]: 'Approaching your limit',
-  [Colors.coral]: 'Over target - time to finish',
-} as Record<string, string>;
+const stageText: Record<LightStage, string> = {
+  blue: 'Calm, aware use',
+  amber: 'Approaching your limit',
+  coral: 'Over target - time to finish',
+};
 
 function format(seconds: number) {
   const m = Math.floor(seconds / 60);
@@ -28,7 +29,8 @@ export default function ActiveShowerScreen() {
   const params = useLocalSearchParams<{ area?: string; cabin?: string }>();
   const area = (params.area === 'common' ? 'common' : 'private') as ShowerArea;
   const cabin = params.cabin ? Number(params.cabin) : undefined;
-  const { targetMinutes, bonusSeconds, completeShower } = useAppState();
+  const { targetSeconds: personalTarget, referenceSeconds, bonusSeconds, completeShower } = useAppState();
+  const isBaseline = personalTarget === undefined;
 
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
@@ -41,9 +43,9 @@ export default function ActiveShowerScreen() {
     return () => clearInterval(timer.current);
   }, [running, speed]);
 
-  const targetSeconds = Math.round(targetMinutes * 60) + bonusSeconds;
-  const ratio = seconds / targetSeconds;
-  const color = usageColor(ratio);
+  const light = showerLight(seconds, personalTarget ?? referenceSeconds, bonusSeconds);
+  const targetSeconds = light.total;
+  const color = light.color;
   const remaining = targetSeconds - seconds;
   const liters = Math.round((seconds / 60) * litersPerMinute);
 
@@ -63,7 +65,12 @@ export default function ActiveShowerScreen() {
       </View>
 
       <Card style={{ alignItems: 'center', gap: Spacing.md }}>
-        <SegmentRing progress={Math.min(1, ratio)} color={color}>
+        {isBaseline ? (
+          <AppText variant="caption" center color={Colors.primaryDark}>
+            First shower: HydraLink records your baseline. Your personal target starts from it.
+          </AppText>
+        ) : null}
+        <SegmentRing lit={light.litSegments} color={color} pulse={light.stage === 'coral'}>
           <AppText style={{ fontFamily: Fonts.bold, fontSize: 40, lineHeight: 50, color: Colors.text }}>{format(seconds)}</AppText>
           <AppText variant="label">
             {remaining >= 0 ? `${format(remaining)} left` : `${format(-remaining)} over`}
@@ -71,10 +78,11 @@ export default function ActiveShowerScreen() {
         </SegmentRing>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
           <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: color }} />
-          <AppText variant="subheading">{stageText[color]}</AppText>
+          <AppText variant="subheading">{stageText[light.stage]}</AppText>
         </View>
         <AppText variant="caption" center>
-          Your HydraHalo device shows the same color while you shower, so you never need to check your phone.
+          Each segment is {format(Math.round(light.segmentSeconds))} ({format(targetSeconds)} / 8). Amber starts at{' '}
+          {format(light.amberStart)}. Your HydraHalo device shows the same light, so you never need to check your phone.
         </AppText>
       </Card>
 
@@ -84,7 +92,7 @@ export default function ActiveShowerScreen() {
           <AppText variant="number">{liters} L</AppText>
         </Card>
         <Card style={{ flex: 1, alignItems: 'center' }}>
-          <AppText variant="caption">Target</AppText>
+          <AppText variant="caption">{isBaseline ? "Reference" : "Target"}</AppText>
           <AppText variant="number">{format(targetSeconds)}</AppText>
         </Card>
       </View>

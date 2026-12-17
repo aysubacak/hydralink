@@ -14,12 +14,14 @@ import { Screen } from '@/components/screen';
 import { Images } from '@/constants/images';
 import { Colors, Fonts, Radius, Shadow, Spacing } from '@/constants/theme';
 import { borrowPools, cabins, messages, notifications, type PoolKey, type ShowerArea } from '@/data/mock';
+import { faucetUsage } from '@/data/mock';
+import { formatMinSec } from '@/lib/light';
 import { useAppState } from '@/state/app-state';
 
 type Popup = 'none' | 'area' | 'cabin' | 'borrow';
 
 export default function HomeScreen() {
-  const { user, weeklyStatus, stats, targetMinutes, bonusSeconds, poolMinutes, borrowTime } = useAppState();
+  const { user, weeklyStatus, stats, targetSeconds, bonusSeconds, poolMinutes, borrowTime } = useAppState();
   const [popup, setPopup] = useState<Popup>('none');
   const [toast, setToast] = useState<{ text: string; color?: string; then?: () => void }>();
   const unread = notifications.filter((n) => n.unread).length;
@@ -49,9 +51,8 @@ export default function HomeScreen() {
     next?.();
   }, [toast]);
 
-  const targetMin = Math.floor(targetMinutes);
-  const targetSec = Math.round((targetMinutes - targetMin) * 60);
-  const target = `${targetMin}.${String(targetSec).padStart(2, '0')}`;
+  // Shown as "16.30" like in the design. No target yet = the first shower records a baseline.
+  const target = targetSeconds === undefined ? undefined : formatMinSec(targetSeconds).replace(':', '.');
 
   return (
     <Screen
@@ -95,8 +96,16 @@ export default function HomeScreen() {
           </AppText>
           <View style={{ alignItems: 'center', justifyContent: 'center', height: 104, marginTop: Spacing.xs }}>
             <Image source={Images.hourglass} style={{ position: 'absolute', width: 72, height: 104, opacity: 0.3 }} resizeMode="contain" />
-            <AppText style={{ fontFamily: Fonts.bold, fontSize: 30, lineHeight: 36, color: Colors.text }}>{target}</AppText>
-            <AppText style={{ fontFamily: Fonts.bold, fontSize: 30, lineHeight: 36, color: Colors.text }}>min</AppText>
+            {target ? (
+              <>
+                <AppText style={{ fontFamily: Fonts.bold, fontSize: 30, lineHeight: 36, color: Colors.text }}>{target}</AppText>
+                <AppText style={{ fontFamily: Fonts.bold, fontSize: 30, lineHeight: 36, color: Colors.text }}>min</AppText>
+              </>
+            ) : (
+              <AppText style={{ fontFamily: Fonts.bold, fontSize: 18, lineHeight: 24, color: Colors.text, textAlign: 'center' }}>
+                First shower{'\n'}sets it
+              </AppText>
+            )}
           </View>
           {bonusSeconds > 0 ? (
             <AppText variant="caption" color={Colors.primaryDark}>
@@ -130,6 +139,24 @@ export default function HomeScreen() {
         <ActionTile label={'Shower\nActivation'} onPress={() => setPopup('area')} />
         <ActionTile label={'Borrow\nTime'} onPress={() => setPopup('borrow')} />
       </View>
+
+      <PressableCard
+        onPress={() => router.push('/stats')}
+        accessibilityLabel="Faucet use today"
+        style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md }}>
+        <AppText variant="label" style={{ fontSize: 15 }}>
+          Faucets{'\n'}today
+        </AppText>
+        {(['bathroom', 'kitchen'] as const).map((k) => (
+          <View key={k} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Icon name={faucetUsage[k].icon} size={24} color={Colors.primary} />
+            <View>
+              <AppText style={{ fontFamily: Fonts.bold, fontSize: 18, color: Colors.text }}>{faucetUsage[k].today} L</AppText>
+              <AppText variant="caption">{k === 'bathroom' ? 'Sinks' : 'Kitchen'}</AppText>
+            </View>
+          </View>
+        ))}
+      </PressableCard>
 
       {/* Shower Selection */}
       <Overlay visible={popup === 'area'} onClose={() => setPopup('none')}>

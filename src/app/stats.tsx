@@ -6,12 +6,16 @@ import { Card } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { Colors, Fonts, Spacing } from '@/constants/theme';
-import { showerHistory } from '@/data/mock';
+import { faucetLight, faucetUsage, firstShowerReferenceMinutes, showerHistory, targetStepSeconds } from '@/data/mock';
+import { formatMinSec } from '@/lib/light';
 import { useAppState } from '@/state/app-state';
 
 /** Water Statistics: opened from the target, saved-water, duration and consumption cards. */
 export default function StatsScreen() {
-  const { stats, targetMinutes } = useAppState();
+  const { stats, targetSeconds, lastShower } = useAppState();
+  const targetMinutes = (targetSeconds ?? firstShowerReferenceMinutes * 60) / 60;
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const faucetMax = Math.max(...faucetUsage.bathroom.week.map((v, i) => v + faucetUsage.kitchen.week[i]));
   const max = Math.max(...showerHistory.map((s) => s.minutes), targetMinutes);
   const chartHeight = 140;
 
@@ -23,7 +27,11 @@ export default function StatsScreen() {
       </View>
       <View style={{ flexDirection: 'row', gap: Spacing.md }}>
         <Stat icon="timer-sand" label="Average shower" value={`${stats.averageShowerMinutes} min`} color={Colors.coral} />
-        <Stat icon="flag-checkered" label="Your target" value={`${targetMinutes} min`} />
+        <Stat
+          icon="flag-checkered"
+          label="Your target"
+          value={targetSeconds === undefined ? 'Not set' : `${formatMinSec(targetSeconds)} min`}
+        />
       </View>
 
       <Card>
@@ -63,6 +71,60 @@ export default function StatsScreen() {
         </AppText>
       </Card>
 
+      <Card style={{ gap: Spacing.sm }}>
+        <AppText variant="label">How your target changes</AppText>
+        <Rule n="1" text="Your first shower records your baseline." />
+        <Rule n="2" text={`Next target = baseline - ${targetStepSeconds} sec.`} />
+        <Rule n="3" text={`Shower inside the target: it drops another ${targetStepSeconds} sec.`} />
+        <Rule n="4" text="Shower over the target: the same target is repeated." />
+        {lastShower ? (
+          <AppText variant="caption" color={Colors.primaryDark}>
+            Last shower {formatMinSec(lastShower.seconds)} →{' '}
+            {lastShower.targetChange === 'baseline'
+              ? 'baseline recorded'
+              : lastShower.targetChange === 'lowered'
+                ? `target lowered to ${formatMinSec(lastShower.nextTargetSeconds)}`
+                : 'target kept the same'}
+          </AppText>
+        ) : null}
+      </Card>
+
+      <Card>
+        <AppText variant="label" style={{ marginBottom: Spacing.sm }}>
+          Faucet use this week (liters)
+        </AppText>
+        <View style={{ flexDirection: 'row', gap: Spacing.lg, marginBottom: Spacing.md }}>
+          {(['bathroom', 'kitchen'] as const).map((k) => (
+            <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: k === 'bathroom' ? Colors.primarySoft : Colors.primaryDark }} />
+              <AppText variant="caption">
+                {faucetUsage[k].label}: {faucetUsage[k].week.reduce((a, b) => a + b, 0)} L
+              </AppText>
+            </View>
+          ))}
+        </View>
+        <View style={{ height: 110, flexDirection: 'row', alignItems: 'flex-end' }}>
+          {days.map((d, i) => {
+            const bath = faucetUsage.bathroom.week[i];
+            const kitchen = faucetUsage.kitchen.week[i];
+            return (
+              <View key={d} style={{ flex: 1, alignItems: 'center', gap: 4 }}>
+                <AppText variant="caption">{bath + kitchen}</AppText>
+                <View style={{ width: 22, borderTopLeftRadius: 11, borderTopRightRadius: 11, overflow: 'hidden' }}>
+                  <View style={{ height: (kitchen / faucetMax) * 70, backgroundColor: Colors.primaryDark }} />
+                  <View style={{ height: (bath / faucetMax) * 70, backgroundColor: Colors.primarySoft }} />
+                </View>
+                <AppText variant="caption">{d}</AppText>
+              </View>
+            );
+          })}
+        </View>
+        <AppText variant="caption" style={{ marginTop: Spacing.sm }}>
+          Sinks turn amber after {faucetLight.bathroom.amberAt} sec and coral after {faucetLight.bathroom.coralAt / 60} min. The
+          kitchen faucet turns amber after {faucetLight.kitchen.amberAt / 60} min and coral after {faucetLight.kitchen.coralAt / 60} min.
+        </AppText>
+      </Card>
+
       <Card style={{ flexDirection: 'row', gap: Spacing.md, alignItems: 'center' }}>
         <Icon name="lightbulb-on-outline" size={26} color={Colors.amber} />
         <AppText style={{ flex: 1 }}>
@@ -88,4 +150,15 @@ function barColor(minutes: number, target: number) {
   if (minutes <= target) return Colors.iceBlue;
   if (minutes <= target * 1.1) return Colors.amber;
   return Colors.coral;
+}
+
+function Rule({ n, text }: { n: string; text: string }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: Spacing.sm, alignItems: 'flex-start' }}>
+      <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center' }}>
+        <AppText style={{ fontFamily: Fonts.bold, fontSize: 11, color: Colors.white }}>{n}</AppText>
+      </View>
+      <AppText style={{ flex: 1, fontSize: 14 }}>{text}</AppText>
+    </View>
+  );
 }

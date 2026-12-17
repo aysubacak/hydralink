@@ -6,8 +6,10 @@ import { Button } from '@/components/button';
 import { Card } from '@/components/card';
 import { Drop } from '@/components/drop';
 import { Screen } from '@/components/screen';
-import { Colors, Fonts, Spacing, usageColor } from '@/constants/theme';
+import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { formatMinSec } from '@/lib/light';
 import { useAppState } from '@/state/app-state';
+import { Icon } from '@/components/icon';
 
 function format(seconds: number) {
   const m = Math.floor(seconds / 60);
@@ -26,7 +28,7 @@ export default function ShowerSummaryScreen() {
     );
   }
 
-  const color = usageColor(lastShower.seconds / lastShower.targetSeconds);
+  const color = lastShower.earnedDrop ? Colors.primary : Colors.coral;
 
   return (
     <Screen>
@@ -50,6 +52,32 @@ export default function ShowerSummaryScreen() {
         <Stat label="Water used" value={`${lastShower.litersUsed} L`} />
         <Stat label="Water saved" value={`${lastShower.litersSaved} L`} color={Colors.primary} />
       </View>
+
+      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md, backgroundColor: Colors.primaryTint }}>
+        <Icon name="flag-checkered" size={24} color={Colors.primaryDark} />
+        <View style={{ flex: 1 }}>
+          <AppText variant="caption">Next target</AppText>
+          <AppText style={{ fontFamily: Fonts.bold, fontSize: 20, color: Colors.text }}>
+            {formatMinSec(lastShower.nextTargetSeconds)} min
+          </AppText>
+          <AppText variant="caption" color={Colors.primaryDark}>
+            {lastShower.targetChange === 'baseline'
+              ? 'Baseline recorded: your target is 30 sec shorter than this shower.'
+              : lastShower.targetChange === 'lowered'
+                ? 'You stayed inside the target, so it dropped 30 sec.'
+                : 'You went over, so the same target is repeated.'}
+          </AppText>
+        </View>
+      </Card>
+
+      {lastShower.donatedMinutes > 0 ? (
+        <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md }}>
+          <Icon name="timer-sand" size={24} color={Colors.amber} />
+          <AppText style={{ flex: 1 }}>
+            Time Donor: you finished early and gave {lastShower.donatedMinutes} min to the Community Pool.
+          </AppText>
+        </Card>
+      ) : null}
 
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md }}>
         <AppText style={{ flex: 1 }}>Total saved this month</AppText>

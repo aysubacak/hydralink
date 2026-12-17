@@ -45,7 +45,7 @@ export default function AssignDeviceScreen() {
     if (onboarded) {
       router.back();
     } else {
-      finishOnboarding();
+      finishOnboarding(true);
       router.dismissAll();
       router.replace('/');
     }
