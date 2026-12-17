@@ -12,7 +12,7 @@ Built as part of a graduation project on *Designing for Behavior Change Towards 
 
 [Türkçe açıklama aşağıda ↓](#-türkçe)
 
-![HydraLink screens](docs/showcase.png)
+![HydraLink screens](docs/screens/showcase.png)
 
 </div>
 
@@ -39,12 +39,12 @@ extra time** from a shared pool instead of silently going over, and help their f
 
 | | | | |
 | :---: | :---: | :---: | :---: |
-| ![](docs/screenshots/welcome.png)<br>**Welcome** | ![](docs/screenshots/setup-profile.png)<br>**Create profile** | ![](docs/screenshots/setup-pair.png)<br>**Pair your shower** | ![](docs/screenshots/setup-assign.png)<br>**Assign shower** |
-| ![](docs/screenshots/home.png)<br>**Home** | ![](docs/screenshots/shower-selection.png)<br>**Shower selection** | ![](docs/screenshots/cabin-selection.png)<br>**Cabin selection** | ![](docs/screenshots/borrow-time.png)<br>**Borrow time** |
-| ![](docs/screenshots/connected.png)<br>**Connected** | ![](docs/screenshots/borrow-message.png)<br>**Borrowed time** | ![](docs/screenshots/stats.png)<br>**Water statistics** | |
-| ![](docs/screenshots/active-shower.png)<br>**Active shower** | ![](docs/screenshots/shower-summary.png)<br>**Shower summary** | ![](docs/screenshots/community.png)<br>**Floor & individual league** | ![](docs/screenshots/notifications.png)<br>**Notifications** |
-| ![](docs/screenshots/profile.png)<br>**Profile** | ![](docs/screenshots/badges.png)<br>**Badges** | ![](docs/screenshots/badge-detail.png)<br>**Badge detail** | ![](docs/screenshots/settings.png)<br>**Settings** |
-| ![](docs/screenshots/connection-history.png)<br>**Connection history** | | | |
+| ![](docs/screens/welcome.png)<br>**Welcome** | ![](docs/screens/setup-profile.png)<br>**Create profile** | ![](docs/screens/setup-pair.png)<br>**Pair your shower** | ![](docs/screens/setup-assign.png)<br>**Assign shower** |
+| ![](docs/screens/home.png)<br>**Home** | ![](docs/screens/shower-selection.png)<br>**Shower selection** | ![](docs/screens/cabin-selection.png)<br>**Cabin selection** | ![](docs/screens/borrow-time.png)<br>**Borrow time** |
+| ![](docs/screens/connected.png)<br>**Connected** | ![](docs/screens/borrow-message.png)<br>**Borrowed time** | ![](docs/screens/stats.png)<br>**Water statistics** | |
+| ![](docs/screens/active-shower.png)<br>**Active shower** | ![](docs/screens/shower-summary.png)<br>**Shower summary** | ![](docs/screens/community.png)<br>**Floor & individual league** | ![](docs/screens/notifications.png)<br>**Notifications** |
+| ![](docs/screens/profile.png)<br>**Profile** | ![](docs/screens/badges.png)<br>**Badges** | ![](docs/screens/badge-detail.png)<br>**Badge detail** | ![](docs/screens/settings.png)<br>**Settings** |
+| ![](docs/screens/connection-history.png)<br>**Connection history** | | | |
 
 ## Features
 
