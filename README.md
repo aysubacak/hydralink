@@ -63,7 +63,7 @@ extra time** from a shared pool instead of silently going over, and help their f
 
 ## Getting started
 
-Requirements: [Node.js](https://nodejs.org) 20 or newer.
+Requirements: [Node.js](https://nodejs.org) 22.13 or newer.
 
 ```bash
 git clone https://github.com/aysubacak/hydralink.git
