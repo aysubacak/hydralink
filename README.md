@@ -39,20 +39,21 @@ extra time** from a shared pool instead of silently going over, and help their f
 
 | | | | |
 | :---: | :---: | :---: | :---: |
-| ![](docs/screenshots/welcome.png)<br>**Welcome** | ![](docs/screenshots/setup-profile.png)<br>**Create profile** | ![](docs/screenshots/setup-pair.png)<br>**Bluetooth pairing** | ![](docs/screenshots/setup-assign.png)<br>**Assign device** |
+| ![](docs/screenshots/welcome.png)<br>**Welcome** | ![](docs/screenshots/setup-profile.png)<br>**Create profile** | ![](docs/screenshots/setup-pair.png)<br>**Pair your shower** | ![](docs/screenshots/setup-assign.png)<br>**Assign shower** |
 | ![](docs/screenshots/home.png)<br>**Home** | ![](docs/screenshots/shower-selection.png)<br>**Shower selection** | ![](docs/screenshots/cabin-selection.png)<br>**Cabin selection** | ![](docs/screenshots/borrow-time.png)<br>**Borrow time** |
-| ![](docs/screenshots/connected.png)<br>**Connected** | ![](docs/screenshots/borrow-message.png)<br>**Borrowed time** | | |
+| ![](docs/screenshots/connected.png)<br>**Connected** | ![](docs/screenshots/borrow-message.png)<br>**Borrowed time** | ![](docs/screenshots/stats.png)<br>**Water statistics** | |
 | ![](docs/screenshots/active-shower.png)<br>**Active shower** | ![](docs/screenshots/shower-summary.png)<br>**Shower summary** | ![](docs/screenshots/community.png)<br>**Floor & individual league** | ![](docs/screenshots/notifications.png)<br>**Notifications** |
 | ![](docs/screenshots/profile.png)<br>**Profile** | ![](docs/screenshots/badges.png)<br>**Badges** | ![](docs/screenshots/badge-detail.png)<br>**Badge detail** | ![](docs/screenshots/settings.png)<br>**Settings** |
 | ![](docs/screenshots/connection-history.png)<br>**Connection history** | | | |
 
 ## Features
 
-- **Setup flow** – create a profile, pair a HydraHalo device over Bluetooth (simulated) and assign it to a room, shower cabin or shared kitchen.
+- **Setup flow** – create a profile, pair your HydraHalo shower attachment over Bluetooth (simulated) and assign it to your private shower or a common cabin. Bathroom sink and kitchen faucets on your floor connect automatically.
 - **Home** – weekly status as blue/red drops, next shower target, liters saved and quick actions.
 - **Shower activation** – choose a private or common shower area and a free cabin; busy cabins say so.
 - **Live shower** – the 8-segment ring from the HydraHalo device with ice blue → amber → coral feedback, a demo speed toggle and a finish button.
-- **Borrow Time** – borrow 10 extra minutes from the community pool (60 min) or your room pool (10 min).
+- **Borrow Time** – borrow 10 extra minutes once per shower from the community pool or your room pool (pools always show at least 10 min).
+- **Water statistics** – tap the target, saved water, average duration or consumption cards for a 7-shower chart.
 - **Community** – Floor League and Individual League charts plus the monthly top savers.
 - **Profile** – badges, average shower duration, total water consumed and a monthly calendar.
 - **Badges** – six badges (The Mindful Starter, Flawless Flow, Brave Request, Time Donor, The 10-Carboy Hero, Zero-Waste Ticket) with progress.

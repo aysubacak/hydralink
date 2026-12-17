@@ -4,7 +4,7 @@ import { Colors, Spacing } from '@/constants/theme';
 
 import { AppText } from './app-text';
 
-const steps = ['Profile', 'Pair device', 'Assign'];
+const steps = ['Profile', 'Pair shower', 'Assign'];
 
 /** Progress indicator for the 3-step device setup flow. */
 export function SetupSteps({ active }: { active: number }) {

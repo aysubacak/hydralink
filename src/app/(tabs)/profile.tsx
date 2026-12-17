@@ -4,6 +4,7 @@ import { Image, Pressable, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { BadgeIcon } from '@/components/badge-icon';
 import { Card } from '@/components/card';
+import { PressableCard } from '@/components/pressable-card';
 import { Icon } from '@/components/icon';
 import { MonthlyCalendar } from '@/components/monthly-calendar';
 import { ProfileHeader } from '@/components/profile-header';
@@ -40,7 +41,7 @@ export default function ProfileScreen() {
       </Pressable>
 
       <View style={{ flexDirection: 'row', gap: Spacing.md }}>
-        <Card style={{ flex: 1, alignItems: 'center', height: 138, overflow: 'hidden' }}>
+        <PressableCard onPress={() => router.push('/stats')} accessibilityLabel="Average shower duration" style={{ flex: 1, alignItems: 'center', height: 138, overflow: 'hidden' }}>
           <AppText variant="label" center style={{ fontSize: 14 }}>
             Average Shower{'\n'}Duration
           </AppText>
@@ -54,8 +55,8 @@ export default function ProfileScreen() {
               {stats.averageShowerMinutes} min
             </AppText>
           </View>
-        </Card>
-        <Card style={{ flex: 1, alignItems: 'center', height: 138, overflow: 'hidden' }}>
+        </PressableCard>
+        <PressableCard onPress={() => router.push('/stats')} accessibilityLabel="Total water consumed" style={{ flex: 1, alignItems: 'center', height: 138, overflow: 'hidden' }}>
           <Image
             source={Images.waterSurface}
             style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 113, width: '130%' }}
@@ -69,7 +70,7 @@ export default function ProfileScreen() {
               {stats.totalLitersConsumed} L
             </AppText>
           </View>
-        </Card>
+        </PressableCard>
       </View>
 
       <MonthlyCalendar />

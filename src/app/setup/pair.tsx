@@ -26,7 +26,7 @@ export default function PairDeviceScreen() {
   }, [scanning]);
 
   return (
-    <Screen title="Pair with Bluetooth" onBack={() => router.back()}>
+    <Screen title="Pair your shower" onBack={() => router.back()}>
       <SetupSteps active={1} />
       <Card style={{ alignItems: 'center', gap: Spacing.md, paddingVertical: Spacing.xl }}>
         <View
@@ -42,8 +42,8 @@ export default function PairDeviceScreen() {
         </View>
         <AppText center>
           {scanning
-            ? 'Looking for HydraHalo devices nearby…'
-            : 'Hold your phone close to the attachment and choose it from the list.'}
+            ? 'Looking for HydraHalo shower attachments nearby…'
+            : 'Hold your phone close to your shower attachment and choose it from the list. Faucets on your floor connect automatically.'}
         </AppText>
         {scanning ? <ActivityIndicator color={Colors.primary} /> : null}
       </Card>
@@ -77,7 +77,7 @@ export default function PairDeviceScreen() {
         : null}
 
       <Button
-        label="Pair device"
+        label="Pair shower"
         icon="bluetooth-connect"
         disabled={!selected}
         onPress={() => router.push({ pathname: '/setup/assign', params: { device: selected } })}

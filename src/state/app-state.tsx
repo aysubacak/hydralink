@@ -4,6 +4,7 @@ import {
   badges as initialBadges,
   borrowPools,
   borrowStepMinutes,
+  poolMinimumMinutes,
   litersPerMinute,
   showerTargetMinutes,
   stats as initialStats,
@@ -48,7 +49,7 @@ interface AppState {
   finishOnboarding: () => void;
   updateUser: (patch: Partial<UserProfile>) => void;
   addDevice: (device: PairedDevice) => void;
-  /** Borrows time from a pool. Returns the minutes borrowed (0 if the pool is empty). */
+  /** Borrows time once per shower. Returns the minutes borrowed (0 if already borrowed). */
   borrowTime: (pool: PoolKey) => number;
   completeShower: (seconds: number, area: ShowerArea, cabin?: number) => ShowerResult;
 }
@@ -85,9 +86,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       updateUser: (patch) => setUser((u) => ({ ...u, ...patch })),
       addDevice: (device) => setPairedDevices((list) => [...list, device]),
       borrowTime: (pool) => {
-        const minutes = Math.min(borrowStepMinutes, poolMinutes[pool]);
-        if (minutes <= 0) return 0;
-        setPoolMinutes((p) => ({ ...p, [pool]: p[pool] - minutes }));
+        if (bonusSeconds > 0) return 0;
+        const minutes = borrowStepMinutes;
+        setPoolMinutes((p) => ({ ...p, [pool]: Math.max(poolMinimumMinutes, p[pool] - minutes) }));
         setBonusSeconds((s) => s + minutes * 60);
         setBadges((list) =>
           list.map((b) => (b.id === 'brave-request' ? { ...b, earned: true, progress: 1 } : b)),

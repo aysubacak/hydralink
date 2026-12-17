@@ -9,7 +9,7 @@ import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { SegmentRing } from '@/components/segment-ring';
 import { Colors, Fonts, Radius, Spacing, usageColor } from '@/constants/theme';
-import { borrowStepMinutes, litersPerMinute, type ShowerArea } from '@/data/mock';
+import { litersPerMinute, type ShowerArea } from '@/data/mock';
 import { useAppState } from '@/state/app-state';
 
 const stageText = {
@@ -28,7 +28,7 @@ export default function ActiveShowerScreen() {
   const params = useLocalSearchParams<{ area?: string; cabin?: string }>();
   const area = (params.area === 'common' ? 'common' : 'private') as ShowerArea;
   const cabin = params.cabin ? Number(params.cabin) : undefined;
-  const { targetMinutes, bonusSeconds, borrowTime, completeShower } = useAppState();
+  const { targetMinutes, bonusSeconds, completeShower } = useAppState();
 
   const [seconds, setSeconds] = useState(0);
   const [running, setRunning] = useState(true);
@@ -89,22 +89,12 @@ export default function ActiveShowerScreen() {
         </Card>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: Spacing.md }}>
-        <Button
-          label={running ? 'Pause' : 'Resume'}
-          icon={running ? 'pause' : 'play'}
-          variant="outline"
-          onPress={() => setRunning((r) => !r)}
-          style={{ flex: 1 }}
-        />
-        <Button
-          label={`+${borrowStepMinutes} dk`}
-          icon="timer-plus-outline"
-          variant="outline"
-          onPress={() => borrowTime('room') || borrowTime('community')}
-          style={{ flex: 1 }}
-        />
-      </View>
+      <Button
+        label={running ? 'Pause' : 'Resume'}
+        icon={running ? 'pause' : 'play'}
+        variant="outline"
+        onPress={() => setRunning((r) => !r)}
+      />
       <Button label="Finish shower" icon="check" onPress={finish} />
 
       <Pressable

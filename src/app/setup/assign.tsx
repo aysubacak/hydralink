@@ -9,34 +9,39 @@ import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { SetupSteps } from '@/components/setup-steps';
 import { Colors, Fonts, Radius, Spacing } from '@/constants/theme';
-import { cabins, deviceMeta, nearbyDevices } from '@/data/mock';
+import { cabins, deviceMeta, floorFaucets, nearbyDevices } from '@/data/mock';
 import { useAppState } from '@/state/app-state';
 
-type Zone = 'room' | 'cabin' | 'kitchen';
+type Zone = 'private' | 'cabin';
 
 const zones: { value: Zone; label: string; icon: string }[] = [
-  { value: 'room', label: 'My room', icon: 'bed-outline' },
-  { value: 'cabin', label: 'Shower cabin', icon: 'shower-head' },
-  { value: 'kitchen', label: 'Shared kitchen', icon: 'silverware-fork-knife' },
+  { value: 'private', label: 'Private shower\n(my room)', icon: 'bed-outline' },
+  { value: 'cabin', label: 'Common shower\ncabin', icon: 'shower-head' },
 ];
 
+/**
+ * Step 3: tell HydraLink where the paired shower is.
+ * Faucets (bathroom sinks, kitchen) are not paired by hand: they connect
+ * automatically to the floor you choose here.
+ */
 export default function AssignDeviceScreen() {
   const { device: deviceId } = useLocalSearchParams<{ device?: string }>();
-  const { user, onboarded, addDevice, finishOnboarding } = useAppState();
+  const { user, onboarded, addDevice, updateUser, finishOnboarding } = useAppState();
   const device = nearbyDevices.find((d) => d.id === deviceId) ?? nearbyDevices[0];
   const [floor, setFloor] = useState(user.floor);
-  const [zone, setZone] = useState<Zone>(device.type === 'kitchen' ? 'kitchen' : device.type === 'shower' ? 'cabin' : 'room');
+  const [zone, setZone] = useState<Zone>(user.bathroomType === 'Private' ? 'private' : 'cabin');
   const [cabin, setCabin] = useState(1);
 
   const location =
-    zone === 'room'
-      ? `Floor ${floor} · Room ${user.room}`
-      : zone === 'cabin'
-        ? `Floor ${floor} · Common Area · Cabin ${cabin}`
-        : `Floor ${floor} · Shared Kitchen`;
+    zone === 'private' ? `Floor ${floor} · Room ${user.room} · Private` : `Floor ${floor} · Common Area · Cabin ${cabin}`;
 
   const done = () => {
-    addDevice({ id: `${device.id}-${Date.now()}`, name: device.name, type: device.type, location });
+    const stamp = Date.now();
+    addDevice({ id: `${device.id}-${stamp}`, name: device.name, type: device.type, location });
+    floorFaucets.forEach((f) =>
+      addDevice({ id: `${f.id}-${stamp}`, name: f.name, type: f.type, location: `Floor ${floor} · ${f.place} · Auto` }),
+    );
+    updateUser({ floor, bathroomType: zone === 'private' ? 'Private' : 'Common' });
     if (onboarded) {
       router.back();
     } else {
@@ -47,7 +52,7 @@ export default function AssignDeviceScreen() {
   };
 
   return (
-    <Screen title={onboarded ? 'Change connected room' : 'Assign your device'} onBack={() => router.back()}>
+    <Screen title={onboarded ? 'Change connected room' : 'Assign your shower'} onBack={() => router.back()}>
       {!onboarded ? <SetupSteps active={2} /> : null}
 
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md }}>
@@ -68,7 +73,7 @@ export default function AssignDeviceScreen() {
         ))}
       </View>
 
-      <AppText variant="label">Where is it installed?</AppText>
+      <AppText variant="label">Which shower is it?</AppText>
       <View style={{ flexDirection: 'row', gap: Spacing.sm }}>
         {zones.map((z) => (
           <Pressable
@@ -83,7 +88,13 @@ export default function AssignDeviceScreen() {
               backgroundColor: zone === z.value ? Colors.primary : Colors.white,
             }}>
             <Icon name={z.icon} size={28} color={zone === z.value ? Colors.white : Colors.textSecondary} />
-            <AppText style={{ fontFamily: Fonts.semibold, fontSize: 12, color: zone === z.value ? Colors.white : Colors.text }}>
+            <AppText
+              style={{
+                fontFamily: Fonts.semibold,
+                fontSize: 12,
+                textAlign: 'center',
+                color: zone === z.value ? Colors.white : Colors.text,
+              }}>
               {z.label}
             </AppText>
           </Pressable>
@@ -100,6 +111,25 @@ export default function AssignDeviceScreen() {
           </View>
         </>
       ) : null}
+
+      <Card style={{ gap: Spacing.sm }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
+          <Icon name="bluetooth-connect" size={20} color={Colors.primary} />
+          <AppText variant="subheading" style={{ fontSize: 15, flex: 1 }}>
+            Floor {floor} faucets connect automatically
+          </AppText>
+        </View>
+        {floorFaucets.map((f) => (
+          <View key={f.id} style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.md }}>
+            <Icon name={deviceMeta[f.type].icon} size={22} color={Colors.primaryDark} />
+            <AppText style={{ flex: 1 }}>{f.place}</AppText>
+            <Icon name="check-circle" size={18} color={Colors.cabinGreen} />
+          </View>
+        ))}
+        <AppText variant="caption">
+          You don't need to pair sinks or the kitchen faucet. HydraLink links them to the floor you live on.
+        </AppText>
+      </Card>
 
       <Card style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, backgroundColor: Colors.primaryTint }}>
         <Icon name="map-marker-outline" size={20} color={Colors.primaryDark} />

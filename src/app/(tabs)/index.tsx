@@ -5,6 +5,7 @@ import { Image, Pressable, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
+import { PressableCard } from '@/components/pressable-card';
 import { Drop } from '@/components/drop';
 import { Icon } from '@/components/icon';
 import { MessagePopup } from '@/components/message-popup';
@@ -37,7 +38,7 @@ export default function HomeScreen() {
     const minutes = borrowTime(pool);
     setPopup('none');
     setToast({
-      text: minutes > 0 ? borrowPools[pool].message.replace('{n}', String(minutes)) : messages.poolEmpty,
+      text: minutes > 0 ? borrowPools[pool].message.replace('{n}', String(minutes)) : messages.alreadyBorrowed,
       color: minutes > 0 ? Colors.primary : Colors.coral,
     });
   };
@@ -88,7 +89,7 @@ export default function HomeScreen() {
       </Card>
 
       <View style={{ flexDirection: 'row', gap: Spacing.md }}>
-        <Card style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 180 }}>
+        <PressableCard onPress={() => router.push('/stats')} accessibilityLabel="Next target" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 180 }}>
           <AppText variant="label" center style={{ fontSize: 20 }}>
             Next{'\n'}Target
           </AppText>
@@ -102,8 +103,8 @@ export default function HomeScreen() {
               +{Math.round(bonusSeconds / 60)} min borrowed
             </AppText>
           ) : null}
-        </Card>
-        <Card style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 180 }}>
+        </PressableCard>
+        <PressableCard onPress={() => router.push('/stats')} accessibilityLabel="Water saved" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 180 }}>
           <View
             style={{
               width: 89,
@@ -122,7 +123,7 @@ export default function HomeScreen() {
           <AppText style={{ fontFamily: Fonts.semibold, fontSize: 22, color: Colors.primary, marginTop: Spacing.sm }} center>
             {stats.litersSaved} liters{'\n'}saved!
           </AppText>
-        </Card>
+        </PressableCard>
       </View>
 
       <View style={{ flexDirection: 'row', gap: Spacing.md }}>

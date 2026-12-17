@@ -117,14 +117,17 @@ export const borrowPools: Record<PoolKey, { label: string; minutes: number; mess
   },
 };
 
-/** Minutes added to your next shower each time you borrow. */
+/** Minutes added to your next shower when you borrow. You can borrow once per shower. */
 export const borrowStepMinutes = 10;
+
+/** A pool never shows less than this, so there is always time to borrow. */
+export const poolMinimumMinutes = 10;
 
 /** Pop-up texts from the design. */
 export const messages = {
   connected: 'Connected!',
   cabinBusy: "It's not available right now.",
-  poolEmpty: 'This pool is empty right now.',
+  alreadyBorrowed: 'You already borrowed extra time for your next shower.',
 };
 
 export const floorLeague: LeagueEntry[] = [
@@ -260,10 +263,20 @@ export const connectionHistory: ConnectionEvent[] = [
   { id: 'c4', device: 'HydraHalo Shower', type: 'shower', location: 'Floor 2 · Room 210 · Private', date: '12 May 2026, 07:55', status: 'paired' },
 ];
 
+/** Shower attachments found over Bluetooth. Only showers are paired by hand. */
 export const nearbyDevices: NearbyDevice[] = [
   { id: 'd1', name: 'HydraHalo Shower · 4F2A', type: 'shower', signal: 3 },
-  { id: 'd2', name: 'HydraHalo Basin · 91C0', type: 'bathroom', signal: 2 },
-  { id: 'd3', name: 'HydraHalo Kitchen · 07BE', type: 'kitchen', signal: 1 },
+  { id: 'd2', name: 'HydraHalo Shower · 91C0', type: 'shower', signal: 2 },
+  { id: 'd3', name: 'HydraHalo Shower · 07BE', type: 'shower', signal: 1 },
+];
+
+/**
+ * Faucets on each floor. They connect automatically over Bluetooth
+ * to everyone who lives on that floor, so the user never pairs them.
+ */
+export const floorFaucets: { id: string; name: string; type: DeviceType; place: string }[] = [
+  { id: 'fb1', name: 'HydraHalo Basin', type: 'bathroom', place: 'Bathroom sinks' },
+  { id: 'fk1', name: 'HydraHalo Kitchen', type: 'kitchen', place: 'Shared kitchen' },
 ];
 
 export const deviceMeta: Record<DeviceType, { label: string; icon: string }> = {
@@ -288,4 +301,15 @@ export const onboardingSlides = [
     title: 'Save together',
     body: 'Collect blue drops, earn badges and help your floor climb the league. Top savers get a monthly reward.',
   },
+];
+
+/** Last showers, newest first. Used by the Water Statistics screen. */
+export const showerHistory = [
+  { id: 's1', day: 'Mon', minutes: 14, liters: 126 },
+  { id: 's2', day: 'Tue', minutes: 16, liters: 144 },
+  { id: 's3', day: 'Wed', minutes: 21, liters: 189 },
+  { id: 's4', day: 'Thu', minutes: 15, liters: 135 },
+  { id: 's5', day: 'Fri', minutes: 18, liters: 162 },
+  { id: 's6', day: 'Sat', minutes: 13, liters: 117 },
+  { id: 's7', day: 'Sun', minutes: 19, liters: 171 },
 ];
