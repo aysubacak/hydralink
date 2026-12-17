@@ -1,16 +1,17 @@
 import { View } from 'react-native';
 
-import { Colors, Spacing } from '@/constants/theme';
+import { Colors, Fonts, Spacing } from '@/constants/theme';
 import { calendarDays, calendarMonth } from '@/data/mock';
 
 import { AppText } from './app-text';
 import { Card } from './card';
 
+// Soft day colors from the design's monthly calendar.
 const dayColor = {
-  saved: Colors.iceBlue,
-  near: Colors.amber,
-  over: Colors.coral,
-  none: Colors.textMuted,
+  saved: '#A9BFE2',
+  near: '#F2CB5B',
+  over: '#E0806F',
+  none: '#BDBDBD',
 } as const;
 
 const weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -23,8 +24,11 @@ export function MonthlyCalendar() {
   return (
     <Card>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: Spacing.md }}>
-        <AppText variant="subheading" color={Colors.textSecondary}>
-          {calendarMonth.label}
+        <AppText style={{ fontFamily: Fonts.regular, fontSize: 22, color: Colors.textSecondary }}>
+          <AppText style={{ fontFamily: Fonts.bold, fontSize: 22, color: Colors.textSecondary }}>
+            {calendarMonth.label.split(' ')[0]}
+          </AppText>{' '}
+          {calendarMonth.label.split(' ')[1]}
         </AppText>
         <AppText variant="label">Monthly Calendar</AppText>
       </View>
@@ -41,15 +45,14 @@ export function MonthlyCalendar() {
               {day ? (
                 <View
                   style={{
-                    width: 26,
-                    height: 26,
-                    borderRadius: 13,
+                    width: 32,
+                    height: 32,
+                    borderRadius: 16,
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: state ? dayColor[state] : Colors.background,
-                    opacity: state === 'none' ? 0.5 : 1,
+                    backgroundColor: state ? dayColor[state] : '#E2E2E2',
                   }}>
-                  <AppText variant="caption" color={state ? Colors.white : Colors.textSecondary}>
+                  <AppText style={{ fontFamily: Fonts.medium, fontSize: 13, color: state ? Colors.white : Colors.textMuted }}>
                     {day}
                   </AppText>
                 </View>

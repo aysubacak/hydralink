@@ -101,9 +101,30 @@ export const cabins = [
   { id: 6, label: '6th Cabin', busy: true },
 ];
 
-export const borrowPools = {
-  community: { label: 'Community Pool', seconds: 60 },
-  room: { label: 'Room Pool', seconds: 10 },
+export type PoolKey = 'community' | 'room';
+
+/** Borrow Time pools. `minutes` is how much time is left in each pool. */
+export const borrowPools: Record<PoolKey, { label: string; minutes: number; message: string }> = {
+  community: {
+    label: 'Community Pool',
+    minutes: 60,
+    message: 'You borrowed {n} minutes from the Community Pool!',
+  },
+  room: {
+    label: 'Room Pool',
+    minutes: 10,
+    message: 'Your roommate lent you {n} minutes!',
+  },
+};
+
+/** Minutes added to your next shower each time you borrow. */
+export const borrowStepMinutes = 10;
+
+/** Pop-up texts from the design. */
+export const messages = {
+  connected: 'Connected!',
+  cabinBusy: "It's not available right now.",
+  poolEmpty: 'This pool is empty right now.',
 };
 
 export const floorLeague: LeagueEntry[] = [

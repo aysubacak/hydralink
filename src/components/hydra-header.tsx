@@ -1,12 +1,13 @@
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Colors, Fonts, Spacing } from '@/constants/theme';
+import { Images } from '@/constants/images';
+import { Colors, Fonts, Shadow, Spacing } from '@/constants/theme';
 
 import { AppText } from './app-text';
 import { Icon } from './icon';
 
-/** The rounded blue "HydraLink" bar at the top of every main screen. */
+/** The rounded blue "HydraLink" bar at the top of every main screen (from the design). */
 export function HydraHeader({
   onBack,
   right,
@@ -19,22 +20,36 @@ export function HydraHeader({
     <View
       style={{
         backgroundColor: Colors.primary,
-        paddingTop: insets.top + Spacing.md,
+        paddingTop: insets.top + Spacing.sm,
         paddingBottom: Spacing.md,
         paddingHorizontal: Spacing.lg,
-        borderBottomLeftRadius: 18,
-        borderBottomRightRadius: 18,
+        borderBottomLeftRadius: 22,
+        borderBottomRightRadius: 22,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: Spacing.sm,
+        gap: Spacing.md,
+        zIndex: 1,
+        ...Shadow,
       }}>
       {onBack ? (
         <Pressable onPress={onBack} hitSlop={12} accessibilityLabel="Go back">
           <Icon name="chevron-left" size={30} color={Colors.white} />
         </Pressable>
       ) : null}
-      <Icon name="water" size={34} color={Colors.white} />
-      <AppText style={{ fontFamily: Fonts.bold, fontSize: 26, color: Colors.white, flex: 1 }}>
+      <Image source={Images.dropWhite} style={{ width: 40, height: 57 }} resizeMode="contain" />
+      <AppText
+        numberOfLines={1}
+        style={{
+          fontFamily: Fonts.semibold,
+          fontSize: 38,
+          color: Colors.headerTitle,
+          flex: 1,
+          textAlign: 'center',
+          letterSpacing: 1,
+          textShadowColor: 'rgba(40,60,100,0.35)',
+          textShadowOffset: { width: 0, height: 3 },
+          textShadowRadius: 4,
+        }}>
         HydraLink
       </AppText>
       {right}

@@ -9,7 +9,7 @@ import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
 import { SegmentRing } from '@/components/segment-ring';
 import { Colors, Fonts, Radius, Spacing, usageColor } from '@/constants/theme';
-import { borrowPools, litersPerMinute, type ShowerArea } from '@/data/mock';
+import { borrowStepMinutes, litersPerMinute, type ShowerArea } from '@/data/mock';
 import { useAppState } from '@/state/app-state';
 
 const stageText = {
@@ -98,10 +98,10 @@ export default function ActiveShowerScreen() {
           style={{ flex: 1 }}
         />
         <Button
-          label={`+${borrowPools.room.seconds} sn`}
+          label={`+${borrowStepMinutes} dk`}
           icon="timer-plus-outline"
           variant="outline"
-          onPress={() => borrowTime(borrowPools.room.seconds)}
+          onPress={() => borrowTime('room') || borrowTime('community')}
           style={{ flex: 1 }}
         />
       </View>

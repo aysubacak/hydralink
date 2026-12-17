@@ -1,10 +1,14 @@
 import { View } from 'react-native';
 
-import { Colors, Fonts } from '@/constants/theme';
+import { Colors, Fonts, Shadow } from '@/constants/theme';
 
 import { AppText } from './app-text';
 
-export function Avatar({ name, size = 80 }: { name: string; size?: number }) {
+/**
+ * White profile-photo circle from the design. Shows initials until a photo is added.
+ * To use a real photo, swap the initials for an <Image> here.
+ */
+export function Avatar({ name, size = 120 }: { name: string; size?: number }) {
   const initials = name
     .split(' ')
     .map((p) => p[0])
@@ -17,13 +21,12 @@ export function Avatar({ name, size = 80 }: { name: string; size?: number }) {
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: Colors.primarySoft,
-        borderWidth: 3,
-        borderColor: Colors.white,
+        backgroundColor: Colors.white,
         alignItems: 'center',
         justifyContent: 'center',
+        ...Shadow,
       }}>
-      <AppText style={{ fontFamily: Fonts.bold, fontSize: size * 0.36, color: Colors.white }}>{initials}</AppText>
+      <AppText style={{ fontFamily: Fonts.semibold, fontSize: size * 0.32, color: Colors.primary }}>{initials}</AppText>
     </View>
   );
 }

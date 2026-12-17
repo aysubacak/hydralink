@@ -8,6 +8,8 @@ A mobile app that turns individual water use in student dormitories into shared 
 Built as part of a graduation project on *Designing for Behavior Change Towards Sustainable Water Consumption*
 (Istanbul Technical University, 2025/26 Spring).
 
+### [▶ Try it in your browser](https://aysubacak.github.io/hydralink/)
+
 [Türkçe açıklama aşağıda ↓](#-türkçe)
 
 ![HydraLink screens](docs/showcase.png)
@@ -39,6 +41,7 @@ extra time** from a shared pool instead of silently going over, and help their f
 | :---: | :---: | :---: | :---: |
 | ![](docs/screenshots/welcome.png)<br>**Welcome** | ![](docs/screenshots/setup-profile.png)<br>**Create profile** | ![](docs/screenshots/setup-pair.png)<br>**Bluetooth pairing** | ![](docs/screenshots/setup-assign.png)<br>**Assign device** |
 | ![](docs/screenshots/home.png)<br>**Home** | ![](docs/screenshots/shower-selection.png)<br>**Shower selection** | ![](docs/screenshots/cabin-selection.png)<br>**Cabin selection** | ![](docs/screenshots/borrow-time.png)<br>**Borrow time** |
+| ![](docs/screenshots/connected.png)<br>**Connected** | ![](docs/screenshots/borrow-message.png)<br>**Borrowed time** | | |
 | ![](docs/screenshots/active-shower.png)<br>**Active shower** | ![](docs/screenshots/shower-summary.png)<br>**Shower summary** | ![](docs/screenshots/community.png)<br>**Floor & individual league** | ![](docs/screenshots/notifications.png)<br>**Notifications** |
 | ![](docs/screenshots/profile.png)<br>**Profile** | ![](docs/screenshots/badges.png)<br>**Badges** | ![](docs/screenshots/badge-detail.png)<br>**Badge detail** | ![](docs/screenshots/settings.png)<br>**Settings** |
 | ![](docs/screenshots/connection-history.png)<br>**Connection history** | | | |
@@ -47,9 +50,9 @@ extra time** from a shared pool instead of silently going over, and help their f
 
 - **Setup flow** – create a profile, pair a HydraHalo device over Bluetooth (simulated) and assign it to a room, shower cabin or shared kitchen.
 - **Home** – weekly status as blue/red drops, next shower target, liters saved and quick actions.
-- **Shower activation** – choose a private or common shower area and a free cabin.
+- **Shower activation** – choose a private or common shower area and a free cabin; busy cabins say so.
 - **Live shower** – the 8-segment ring from the HydraHalo device with ice blue → amber → coral feedback, a demo speed toggle and a finish button.
-- **Borrow Time** – request extra seconds from the community or room pool.
+- **Borrow Time** – borrow 10 extra minutes from the community pool (60 min) or your room pool (10 min).
 - **Community** – Floor League and Individual League charts plus the monthly top savers.
 - **Profile** – badges, average shower duration, total water consumed and a monthly calendar.
 - **Badges** – six badges (The Mindful Starter, Flawless Flow, Brave Request, Time Donor, The 10-Carboy Hero, Zero-Waste Ticket) with progress.
@@ -71,6 +74,8 @@ cd hydralink
 npm install
 npm start
 ```
+
+Or just open the **[web version](https://aysubacak.github.io/hydralink/)**, no setup needed.
 
 Then:
 
@@ -98,9 +103,15 @@ src/
 │   └── welcome.tsx         # Onboarding
 ├── components/             # Reusable UI (cards, buttons, league chart, ring…)
 ├── constants/theme.ts      # Colors, fonts, spacing  ← change the look here
+├── constants/images.ts     # Images from the Figma design (assets/images/design/)
 ├── data/mock.ts            # All demo data            ← change the content here
 └── state/app-state.tsx     # In-memory app state (drops, badges, borrowed time)
 ```
+
+## Deployment
+
+Every push to `main` builds the web version and publishes it to GitHub Pages through
+[`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml).
 
 ## Roadmap
 
@@ -118,6 +129,8 @@ src/
 **HydraLink**, yurtlardaki su kullanımını kişisel takipten ortak farkındalığa dönüştüren bir mobil
 uygulamadır. İTÜ bitirme projesi kapsamında tasarlanan HydraHalo ürün ailesinin (duş, lavabo ve
 mutfak bataryası başlıkları) dijital tarafıdır.
+
+**Web sürümü:** [aysubacak.github.io/hydralink](https://aysubacak.github.io/hydralink/) (kurulum gerekmez, linki jüriyle paylaşabilirsin).
 
 Bu sürüm çalışan bir prototiptir: gerçek bir sunucu veya Bluetooth cihazı yoktur, tüm veriler örnek
 veridir.
@@ -139,6 +152,7 @@ terminalde `w` tuşuna bas.
 | Renkler, yazı tipi, boşluklar | `src/constants/theme.ts` |
 | İsim, oda, litreler, rozetler, lig puanları, bildirimler | `src/data/mock.ts` |
 | Bir ekranın düzeni | `src/app/` altındaki ilgili dosya (ör. ana sayfa: `src/app/(tabs)/index.tsx`) |
+| Damla, rozet, kum saati görselleri | `assets/images/design/` (aynı isimle yeni görsel koy) |
 | Ortak parçalar (kart, buton, grafik) | `src/components/` |
 
 `npm start` çalışırken bir dosyayı kaydettiğinde telefondaki uygulama anında güncellenir.

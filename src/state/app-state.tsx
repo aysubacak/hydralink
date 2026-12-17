@@ -2,6 +2,8 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 
 import {
   badges as initialBadges,
+  borrowPools,
+  borrowStepMinutes,
   litersPerMinute,
   showerTargetMinutes,
   stats as initialStats,
@@ -10,6 +12,7 @@ import {
   type Badge,
   type DeviceType,
   type DropState,
+  type PoolKey,
   type ShowerArea,
   type UserProfile,
 } from '@/data/mock';
@@ -39,12 +42,14 @@ interface AppState {
   badges: Badge[];
   targetMinutes: number;
   bonusSeconds: number;
+  poolMinutes: Record<PoolKey, number>;
   pairedDevices: PairedDevice[];
   lastShower?: ShowerResult;
   finishOnboarding: () => void;
   updateUser: (patch: Partial<UserProfile>) => void;
   addDevice: (device: PairedDevice) => void;
-  borrowTime: (seconds: number) => void;
+  /** Borrows time from a pool. Returns the minutes borrowed (0 if the pool is empty). */
+  borrowTime: (pool: PoolKey) => number;
   completeShower: (seconds: number, area: ShowerArea, cabin?: number) => ShowerResult;
 }
 
@@ -57,6 +62,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [stats, setStats] = useState(initialStats);
   const [badges, setBadges] = useState(initialBadges);
   const [bonusSeconds, setBonusSeconds] = useState(0);
+  const [poolMinutes, setPoolMinutes] = useState<Record<PoolKey, number>>({
+    community: borrowPools.community.minutes,
+    room: borrowPools.room.minutes,
+  });
   const [pairedDevices, setPairedDevices] = useState<PairedDevice[]>([]);
   const [lastShower, setLastShower] = useState<ShowerResult>();
 
@@ -69,16 +78,21 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       badges,
       targetMinutes: showerTargetMinutes,
       bonusSeconds,
+      poolMinutes,
       pairedDevices,
       lastShower,
       finishOnboarding: () => setOnboarded(true),
       updateUser: (patch) => setUser((u) => ({ ...u, ...patch })),
       addDevice: (device) => setPairedDevices((list) => [...list, device]),
-      borrowTime: (seconds) => {
-        setBonusSeconds((s) => s + seconds);
+      borrowTime: (pool) => {
+        const minutes = Math.min(borrowStepMinutes, poolMinutes[pool]);
+        if (minutes <= 0) return 0;
+        setPoolMinutes((p) => ({ ...p, [pool]: p[pool] - minutes }));
+        setBonusSeconds((s) => s + minutes * 60);
         setBadges((list) =>
           list.map((b) => (b.id === 'brave-request' ? { ...b, earned: true, progress: 1 } : b)),
         );
+        return minutes;
       },
       completeShower: (seconds, area, cabin) => {
         const targetSeconds = Math.round(showerTargetMinutes * 60) + bonusSeconds;
@@ -107,7 +121,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         return result;
       },
     }),
-    [onboarded, user, weeklyStatus, stats, badges, bonusSeconds, pairedDevices, lastShower],
+    [onboarded, user, weeklyStatus, stats, badges, bonusSeconds, poolMinutes, pairedDevices, lastShower],
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

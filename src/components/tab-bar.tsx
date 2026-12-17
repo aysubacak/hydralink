@@ -8,9 +8,9 @@ import { AppText } from './app-text';
 import { Icon } from './icon';
 
 const meta: Record<string, { label: string; icon: string; activeIcon: string }> = {
-  community: { label: 'Community', icon: 'account-group-outline', activeIcon: 'account-group' },
-  index: { label: 'Home', icon: 'home-outline', activeIcon: 'home' },
-  profile: { label: 'Profile', icon: 'account-outline', activeIcon: 'account' },
+  community: { label: 'Community', icon: 'account-multiple', activeIcon: 'account-multiple' },
+  index: { label: 'Home', icon: 'home-outline', activeIcon: 'home-outline' },
+  profile: { label: 'Profile', icon: 'account-outline', activeIcon: 'account-outline' },
 };
 
 /** White bottom bar with Community / Home / Profile, as in the poster. */
@@ -23,9 +23,10 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
       style={{
         flexDirection: 'row',
         backgroundColor: Colors.white,
-        borderTopLeftRadius: 22,
-        borderTopRightRadius: 22,
+        borderTopLeftRadius: 28,
+        borderTopRightRadius: 28,
         paddingTop: Spacing.md,
+        paddingHorizontal: Spacing.sm,
         paddingBottom: Math.max(insets.bottom, Spacing.md),
       }}>
       {order.map((name) => {
@@ -43,11 +44,11 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
               if (!focused) navigateToTab(route.key);
             }}
             style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-            <Icon name={focused ? m.activeIcon : m.icon} size={28} color={focused ? Colors.text : Colors.textMuted} />
-            <AppText style={{ fontFamily: focused ? Fonts.bold : Fonts.medium, fontSize: 11, color: focused ? Colors.text : Colors.textMuted }}>
+            <Icon name={focused ? m.activeIcon : m.icon} size={40} color={focused ? '#2F2F2F' : '#7A7A7A'} />
+            <AppText style={{ fontFamily: focused ? Fonts.bold : Fonts.medium, fontSize: 11, color: focused ? Colors.text : Colors.textSecondary }}>
               {m.label}
             </AppText>
-            <View style={{ height: 3, width: 40, borderRadius: 2, backgroundColor: focused ? Colors.text : 'transparent', marginTop: 2 }} />
+            <View style={{ height: 5, width: '80%', borderRadius: 3, backgroundColor: focused ? '#3A3A3A' : Colors.border, marginTop: 8 }} />
           </Pressable>
         );
       })}

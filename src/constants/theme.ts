@@ -14,7 +14,11 @@ export const Colors = {
   // Brand
   primary: '#739BD0',
   primaryDark: '#4F78B0',
-  primarySoft: '#A9C3E6',
+  primarySoft: '#9FB6D9',
+  // Big grey circle inside the Home action buttons
+  actionCircle: '#D9D9D9',
+  // Light 'HydraLink' title in the header
+  headerTitle: '#DCE6F4',
   primaryTint: '#DCE7F5',
 
   // League colors (softer versions used for floors)
@@ -28,12 +32,12 @@ export const Colors = {
   cabinBusy: '#5A5F66',
 
   // Neutrals
-  background: '#E3E3E3',
-  surface: '#F7F7F7',
+  background: '#D9D9D9',
+  surface: '#F1F1F1',
   white: '#FFFFFF',
   border: '#D5D5D5',
-  text: '#3A3D42',
-  textSecondary: '#7A7F87',
+  text: '#4A4A4A',
+  textSecondary: '#6F7378',
   textMuted: '#A5A9AF',
   overlay: 'rgba(40, 45, 55, 0.55)',
 } as const;
@@ -57,17 +61,17 @@ export const Spacing = {
 
 export const Radius = {
   sm: 8,
-  md: 14,
-  lg: 20,
+  md: 16,
+  lg: 22,
   pill: 999,
 } as const;
 
 export const Shadow = {
   shadowColor: '#000',
-  shadowOpacity: 0.08,
-  shadowRadius: 8,
-  shadowOffset: { width: 0, height: 3 },
-  elevation: 2,
+  shadowOpacity: 0.2,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 4,
 } as const;
 
 /** Map a usage ratio (0..1+) to the light-progression color. */
